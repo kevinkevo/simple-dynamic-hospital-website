@@ -1,0 +1,28 @@
+{% load static %}
+<nav class="mt-0 text-sm leading-tight py-1 "> <!-- Added bg-gray-100 for visibility -->
+    <div class="container mx-auto flex flex-col lg:flex-row items-center p-0 m-0"> <!-- Added p-0 m-0 to container -->
+        <div class="lg:hidden flex justify-end p-0 m-0">
+            <button id="menu-toggle" class="text-[#2e557d] focus:outline-none p-0 m-0">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </div>
+        <ul id="menu-items"
+            class="hidden lg:flex flex-col lg:flex-row items-center flex-1 w-full space-x-0 lg:space-x-6 lg:pl-20 lg:pr-4 p-0 m-0">
+            {% for item in menu_items %}
+            <li class="mb-0 lg:mb-0">
+                <a href="{{ item.url }}" class="hover:underline font-bold block lg:inline-block py-0"
+                   style="font-family: Calibri, sans-serif; font-size: 9pt; color: #2e557d; line-height: 1;">
+                    {{ item.title }}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</nav>
+
+<!-- Link to external JavaScript file -->
+<script src="{% static 'js/nav.js' %}" defer></script>

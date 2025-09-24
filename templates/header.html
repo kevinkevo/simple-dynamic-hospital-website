@@ -1,0 +1,41 @@
+{% load static %}
+<header class="mt-4">
+    <div class="container mx-auto flex flex-col md:flex-row md:justify-between md:items-center gap-2">
+        <!-- Logo & Tagline -->
+        <div class="flex items-start space-x-2 lg:pl-20 md:pl-10">
+            {% if site_config.logo %}
+                <img src="{{ site_config.logo.url }}" alt="HH Integrated Healthcare Logo" class="h-11 w-auto">
+            {% else %}
+                <img src="{% static 'images/hh_logo.png' %}" alt="Default Logo" class="h-12 w-auto" style="display: {% if not site_config.logo %}block{% else %}none{% endif %};">
+            {% endif %}
+
+            <div class="max-w-md text-left mt-1" style="color: #2e557d;">
+                <h1 class="font-bold leading-tight" style="margin: 0; font-family: Eras Demi ITC, sans-serif;">
+                    <span style="font-size: 14pt;">HH I</span><span style="font-size: 13pt;">NTEGRATED </span><span style="font-size: 14pt;">H</span><span style="font-size: 13pt;">EALTHCARE</span>
+                </h1>
+                <p class="text-xs sm:text-sm font-bold mt-0" style="font-family: Calibri, sans-serif; font-size: 9.3pt; margin: 0;">
+                    {{ site_config.tagline }}
+                </p>
+            </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="text-sm lg:pr-20 md:pr-10" style="font-family: Calibri, sans-serif; font-size: 11pt; color: #2e557d;">
+            <div class="font-semibold mb-1 text-center md:text-left">Appointments</div>
+            <div class="space-y-1">
+                <div class="flex justify-between items-center gap-2">
+                    <span class="sm:inline-block w-16">Nairobi</span>
+                    <a href="tel:{{ site_config.nairobi_phone|cut:' ' }}" class="flex items-center gap-1 text-right hover:underline" style="color: #2e557d;">
+                        <span>{{ site_config.nairobi_phone }}</span>
+                    </a>
+                </div>
+                <div class="flex justify-between items-center gap-2">
+                    <span class="sm:inline-block w-16">Referral</span>
+                    <a href="tel:{{ site_config.mombasa_phone|cut:' ' }}" class="flex items-center gap-1 text-right hover:underline" style="color: #2e557d;">
+                        <span>{{ site_config.mombasa_phone }}</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

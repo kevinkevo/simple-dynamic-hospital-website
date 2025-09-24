@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ site_config.title }} - Home{% endblock %}
+
+{% block content %}
+<!-- Main Slider Section with Fixed 16:9 Aspect Ratio -->
+<section class="relative w-full overflow-hidden pt-0">
+    <div class="slider w-full relative" style="padding-top: 56.25%; position: relative;">
+        {% for slide in sliders %}
+        <div class="slide absolute top-0 left-0 w-full h-full opacity-0 transition-opacity duration-1000">
+            <img src="{% if slide.image %}{{ slide.image.url }}{% else %}/static/images/default.jpg{% endif %}"
+                 alt="{{ slide.title|default:'Slider Image' }}" 
+                 class="absolute top-0 left-0 w-full h-full object-cover">
+            <div class="relative z-10 w-full h-full">
+                {% if slide.overlay_position == 'right' %}
+                <div class="flex justify-end pr-0 sm:pr-0.5 md:pr-10 pt-0 sm:pt-0.5 md:pt-2 lg:pt-20">
+                    <div class="p-0.5 sm:p-1 md:p-5 rounded-none transition-all duration-300"
+                         style="background-color: {{ slide.overlay_bg_color }}; opacity: {{ slide.overlay_opacity }}; color: {{ slide.text_color }}; max-width: 35vw; overflow-y:auto; min-height:120px;"
+                         class="sm:px-2 sm:mx-2"> <!-- Small padding on small screens -->
+                        {% if slide.title or slide.subtitle %}
+                        <div class="mb-1 sm:mb-2 md:mb-3">
+                            {% if slide.title %}<h2 class="text-sm sm:text-md md:text-base lg:text-2xl font-bold">{{ slide.title }}</h2>{% endif %}
+                            {% if slide.subtitle %}<h2 class="text-xs sm:text-sm md:text-base lg:text-2xl font-bold ">{{ slide.subtitle }}</h2>{% endif %}
+                        </div>
+                        {% endif %}
+                        {% if slide.paragraph %}<p class="text-xs sm:text-sm md:text-base lg:text-lg font-weight: 500; mb-1">{{ slide.paragraph|safe }}</p>{% endif %}
+                        {% if slide.descriptive %}<p class="text-xs sm:text-sm md:text-base lg:text-lg font-bold ">{{ slide.descriptive|safe }}</p>{% endif %}
+                        {% if slide.highlight_text %}<p class="text-xs sm:text-sm md:text-base lg:text-lg mb-1 font-bold">{{ slide.highlight_text }}</p>{% endif %}
+                        {% if slide.quote %}<p class="italic pl-4 text-xs sm:text-sm md:text-base lg:text-lg  mb-3">{{ slide.quote }}</p>{% endif %}
+                        {% if slide.secondary_quote %}<p class="italic pl-4 text-xs sm:text-sm md:text-base lg:text-lg  mb-1">{{ slide.secondary_quote }}</p>{% endif %}
+                        {% if slide.author %}<p class="font-bold pl-4 text-xs sm:text-sm md:text-base mb-1">{{ slide.author }}</p>{% endif %}
+                        {% if slide.get_list_items %}
+                        <ul class="list-disc ml-1 sm:ml-2 md:ml-5 mb-1 list-container">
+                            {% for item in slide.get_list_items %}
+                            <li class="flex items-center animate-fade-in"><i class="fa-solid fa-chevron-right text-blue-500 mr-1"></i><span class="text-xs sm:text-sm md:text-base">{{ item }}</span></li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                        {% if slide.link_url %}
+                        <a href="{{ slide.link_url }}" class="inline-block mt-0 text-xs sm:text-sm md:text-base font-semibold hover:underline transition-colors link-text" style="color: {{ slide.link_text_color }};"
+                           style="margin-left: 0;"> <!-- Removed invalid filter, using CSS class -->
+                            {{ slide.link_text|default:"Read more..." }}
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% elif slide.overlay_position == 'top-left' %}
+                <div class="absolute top-0 sm:top-0.5 md:top-5 left-0 sm:left-0.5 md:left-5 lg:left-20 lg:top-20 ">
+                    <div class="p-0.5 sm:p-1 md:p-5 rounded-lg  transition-all duration-300"
+                         style="background-color: {{ slide.overlay_bg_color }}; opacity: {{ slide.overlay_opacity }}; color: {{ slide.text_color }}; max-width: 100%; overflow-y:auto; min-height:120px;"
+                         class="sm:px-2 sm:mx-2"> <!-- Small padding on small screens -->
+                        {% if slide.title %}<h2 class="text-sm sm:text-md md:text-base lg:text-2xl font-bold mb-1 sm:mb-2">{{ slide.title }}</h2>{% endif %}
+                        {% if slide.get_list_items %}
+                        <ul class="list-disc ml-1 sm:ml-2 md:ml-5 mb-1 list-container">
+                            {% for item in slide.get_list_items %}
+                            <li class="flex items-center animate-fade-in">
+  <span class="inline-block   w-1.5 h-1.5 rounded-full mr-2" style="background-color: #002c5f;"></span>
+  <span class="text-xs sm:text-sm md:text-base font-bold">{{ item }}</span>
+</li>
+
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                        {% if slide.link_url %}
+                        <a href="{{ slide.link_url }}" class="inline-block mt-0 pl-4 text-xs sm:text-sm md:text-lg  hover:underline transition-colors link-text" style="color: {{ slide.link_text_color }};"
+                           style="margin-left: 0;"> <!-- Removed invalid filter, using CSS class -->
+                            {{ slide.link_text|default:"Read more..." }}
+                        </a>
+                        {% endif %}
+                        {% if slide.paragraph %}<p class="text-xs sm:text-sm md:text-lg mb-1">{{ slide.paragraph|safe }}</p>{% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Slider Dots -->
+    <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+        {% for slide in sliders %}
+        <span class="slider-dot w-3 h-3 rounded-full {% if forloop.first %}bg-blue-500{% else %}bg-gray-300{% endif %} cursor-pointer"></span>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-8 px-4 mt-8">
+    <h2 class="text-2xl font-semibold mb-4 text-center font-family: 'Calibri', sans-serif;">SOME OF OUR CLIENTS STORIES (TESTIMONIALS)</h2>
+    <!-- Video Testimonials Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+        {% for testimonial in testimonials %}
+        {% if testimonial.video %}
+        <div class="relative">
+            <video class="w-full h-auto rounded-lg" controls>
+                <source src="{{ testimonial.video.url }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <p class="text-center mt-2 text-sm">{{ testimonial.author }}</p>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+    <!-- Text Testimonials Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
+        {% for testimonial in testimonials %}
+        {% if testimonial.quote %}
+        <div class="p-4 bg-white rounded-lg shadow-sm">
+            <p class="italic text-gray-700">{{ testimonial.quote }}</p>
+            <p class="font-bold mt-2">{{ testimonial.author }}</p>
+            {% if testimonial.rating %}
+            <p class="text-yellow-500">{{ testimonial.rating|safe }}</p>
+            {% endif %}
+            {% if testimonial.photo %}
+            <img src="{{ testimonial.photo.url }}" alt="{{ testimonial.author }}" class="w-16 h-16 mt-2 rounded-full">
+            {% endif %}
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Useful Links Section -->
+<section class="py-8 px-4 mt-8">
+    <h2 class="text-2xl font-semibold mb-4 text-center font-family: 'Calibri', sans-serif;">USEFUL LINKS TO INTEGRATIVE MEDECINE</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {% for link in useful_links %}
+        <div class="p-4 ">
+            {% if link.image %}
+            <img src="{{ link.image.url }}" alt="{{ link.title }}" class="w-full h-48 object-cover">
+            {% endif %}
+            <h3 class="text-base font-semibold mt-2">{{ link.title }}</h3>
+            <a href="{{ link.url }}" target="_blank" class="text-blue-500 hover:underline mt-2 block">{{ link.url }}</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+
+<!-- Slider JS -->
+<script src="{% static 'js/slider.js' %}" defer></script>
+
+<!-- Inline CSS to handle link alignment -->
+<style>
+    .list-container + .link-text {
+        margin-left: inherit; /* Inherits the list's left margin */
+        margin-top: 0; /* Ensures no extra top margin */
+    }
+    @media (max-width: 640px) { /* Small screens */
+        .list-container {
+            margin-left: 1rem; /* Matches small screen list margin */
+        }
+        .list-container + .link-text {
+            margin-left: 1rem; /* Aligns with list on small screens */
+        }
+    }
+    @media (min-width: 641px) { /* Medium and up */
+        .list-container {
+            margin-left: 2rem; /* Matches medium screen list margin */
+        }
+        .list-container + .link-text {
+            margin-left: 2rem; /* Aligns with list on medium and up */
+        }
+    }
+</style>
+{% endblock %}

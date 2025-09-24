@@ -1,0 +1,115 @@
+{% load static %}
+
+<!-- FOOTER START -->
+<footer class="bg-[#37859A] text-white py-10">
+  <div class="max-w-6xl mx-auto px-4 lg:px-6 xl:px-8">
+
+    <!-- Responsive Layout: Grid for mobile/tablet, Flex for large screens -->
+    <div class="grid grid-cols-1 gap-y-10 md:grid-cols-2 md:gap-x-8 lg:flex lg:justify-between">
+
+      <!-- Column 1: Brand Info (fixed width) -->
+      <div class="w-[260px] flex-shrink-0 space-y-3">
+        <div>
+          <h1 class="font-bold whitespace-nowrap" style="font-family: 'Eras Demi ITC', sans-serif;">
+                    <span style="font-size: 13pt;">HH I</span><span style="font-size: 12pt;">NTEGRATED </span><span style="font-size: 13pt;">H</span><span style="font-size: 12pt;">EALTHCARE</span>
+          </h1>
+          <p class="text-sm mt-1" style="font-family: 'Calibri', sans-serif; line-height: 1.4;">
+            {{ footer.about|default:"HH Integrated Healthcare is a leading provider of oriental medicine" }}
+          </p>
+        </div>
+        <div>
+          <h3 class="font-bold" style="font-family: 'Calibri', sans-serif; font-size: 16px;">Opening Hours:</h3>
+          <p class="text-sm mt-1" style="font-family: 'Calibri', sans-serif;">
+            {{ footer.opening_hours|default:"Monday - Saturday: 8 am - 6 pm\nSunday and Holidays: Closed" }}
+          </p>
+        </div>
+        <div>
+          <p class="text-sm mt-1" style="font-family: 'Calibri', sans-serif;">
+            <span style="display: inline-block; width: 70px;">Nairobi:</span> {{ footer.nairobi_phone_1|default:"+254 (0) 705 700 777" }}<br>
+            <span style="display: inline-block; width: 70px;">Referral:</span> {{ footer.nairobi_phone_2|default:"+254 (0) 787 700 800" }}<br>
+            <span style="display: inline-block; width: 70px;">Mombasa:</span> {{ footer.mombasa_phone|default:"+254 (0) 784 700 700" }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Spacer between Column 1 & 2 (100px wide) -->
+      <div class="hidden lg:block w-[100px] flex-shrink-0"></div>
+
+      <!-- Column 2: Our Services -->
+      <div class="flex-1 lg:mr-4">
+        <h3 class="font-semibold" style="font-family: 'Calibri', sans-serif; font-size: 16px;">Our Services</h3>
+        <ul class="space-y-1 mt-1">
+          {% for service in footer.get_services_as_list %}
+            <li class="text-sm" style="font-family: 'Calibri', sans-serif;">{{ service }}</li>
+          {% empty %}
+            <li class="text-sm">Non-Surgical Solution Center</li>
+            <li class="text-sm">Cancer Wellness Center</li>
+            <li class="text-sm">Acupuncture Center</li>
+            <li class="text-sm">Post-Surgery Rehab Center</li>
+            <li class="text-sm">Lymphedema Center</li>
+            <li class="text-sm">Fertility Fundamental</li>
+            <li class="text-sm">Women Wellness</li>
+            <li class="text-sm">Mental Health</li>
+            <li class="text-sm">Laboratory & Radiology</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Column 3: Training + Academy -->
+      <div class="flex-1 lg:mr-4">
+        <h3 class="font-semibold" style="font-family: 'Calibri', sans-serif; font-size: 16px;">HH Training Center</h3>
+        <ul class="space-y-1 mt-1">
+          {% for item in footer.get_hh_training_center_items %}
+            <li class="text-sm" style="font-family: 'Calibri', sans-serif;">{{ item }}</li>
+          {% empty %}
+            <li class="text-sm">Job Vacancy</li>
+            <li class="text-sm">Job Training & Internship</li>
+            <li class="text-sm">Medical Students</li>
+          {% endfor %}
+        </ul>
+        <h3 class="font-semibold mt-4" style="font-family: 'Calibri', sans-serif; font-size: 16px;">HH Healthcare Academy</h3>
+        <ul class="space-y-1 mt-1">
+          {% for item in footer.get_hh_healthcare_academy_items %}
+            <li class="text-sm" style="font-family: 'Calibri', sans-serif;">{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Column 4: About + Contact + Email & Website -->
+      <div class="flex-1">
+        <h3 class="font-semibold" style="font-family: 'Calibri', sans-serif; font-size: 16px;">About</h3>
+        <ul class="space-y-1 mt-1">
+          {% for item in footer.get_about_items %}
+            <li class="text-sm" style="font-family: 'Calibri', sans-serif;">{{ item }}</li>
+          {% empty %}
+            <li class="text-sm">Our History</li>
+            <li class="text-sm">Mission & Vision</li>
+            <li class="text-sm">Global Partnership</li>
+            <li class="text-sm">Membership</li>
+          {% endfor %}
+        </ul>
+
+        <h3 class="font-semibold mt-4" style="font-family: 'Calibri', sans-serif; font-size: 16px;">Contact Us</h3>
+        <ul class="space-y-1 mt-1">
+          <li class="text-sm">Appointment</li>
+          <li class="text-sm">Patients Referrals</li>
+          <li class="text-sm">Google map</li>
+        </ul>
+
+        <!-- Separated Email & Website -->
+        <div class="mt-6 space-y-1">
+          <p class="text-sm" style="font-family: 'Calibri', sans-serif;">{{ footer.email|default:"Info@" }}</p>
+          <p class="text-sm" style="font-family: 'Calibri', sans-serif;">{{ footer.website|default:"www." }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="mt-6 pt-6 border-t border-gray-300 text-center">
+      <p class="text-sm" style="font-family: 'Calibri', sans-serif;">
+        {{ footer.copyright_notice|default:"HH International Ltd 2025. All Rights Reserved." }}
+      </p>
+    </div>
+  </div>
+</footer>
+<!-- FOOTER END -->

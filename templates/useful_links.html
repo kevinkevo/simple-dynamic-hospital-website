@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Useful Links - {{ site_config.title }}{% endblock %}
+
+{% block content %}
+<section class="py-8 px-4 bg-gray-100"> <!-- Optional light gray background -->
+    <h2 class="text-2xl font-bold mb-4">Useful Links to Integrated Medicine</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {% for link in useful_links %}
+        <div class="bg-white p-4"> <!-- Removed shadow and rounded -->
+            {% if link.image %}
+            <img src="{{ link.image.url }}" alt="{{ link.title }}" class="w-full h-48 object-cover"> <!-- Removed rounded-t-lg -->
+            {% endif %}
+            <h3 class="text-black text-sm font-bold mt-2">{{ link.title }}</h3> <!-- Cleaned inline style -->
+            <a href="{{ link.url }}" target="_blank" class="text-blue-500 hover:underline mt-2 block">{{ link.url }}</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
